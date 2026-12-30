@@ -1,4 +1,4 @@
-FROM ubuntu:latest
+FROM --platform=linux/amd64 ubuntu:latest
 
 ENV DEBIAN_FRONTEND="noninteractive"
 ENV TZ=Europe/London
@@ -55,7 +55,7 @@ COPY ./package*.json /app/
 COPY .npmrc /app/
 RUN npm install -g npm@$NPM_VERSION
 RUN npm --version
-RUN npm install
+RUN npm ci
 
 # Copy source
 COPY ./src /app/src
